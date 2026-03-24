@@ -1,0 +1,13 @@
+<div class="card">
+  <img [src]="product.image" [alt]="product.name" />
+  <div class="card-body">
+    <span class="category">{{ product.category }}</span>
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.description }}</p>
+    <div class="rating">★ {{ product.rating }}</div>
+    <div class="footer">
+      <strong>{{ product.price | currency:'BRL' }}</strong>
+      <button (click)="onAddToCart()">+ Carrinho</button>
+    </div>
+  </div>
+</div>

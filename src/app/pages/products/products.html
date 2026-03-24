@@ -1,0 +1,35 @@
+<div class="products-page">
+  <h1>Nossos Produtos</h1>
+
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Buscar produto..."
+      [(ngModel)]="searchTerm"
+      (input)="applyFilters()"
+    />
+    <div class="categories">
+      @for (cat of categories; track cat) {
+        <button
+          [class.active]="cat === selectedCategory"
+          (click)="filterByCategory(cat)"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="grid">
+    @for (product of filteredProducts; track product.id) {
+      <app-product-card
+        [product]="product"
+        (addToCart)="onAddToCart($event)"
+      />
+    }
+  </div>
+
+  @if (filteredProducts.length === 0) {
+    <p class="empty">Nenhum produto encontrado.</p>
+  }
+</div>

@@ -1,0 +1,52 @@
+.products-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px;
+
+  h1 { margin-bottom: 24px; font-size: 28px; color: #1a1a1a; }
+
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+
+    input {
+      padding: 10px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      width: 100%;
+      max-width: 400px;
+      outline: none;
+      &:focus { border-color: #3f51b5; }
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+
+      button {
+        padding: 6px 16px;
+        border: 1px solid #ddd;
+        border-radius: 20px;
+        background: white;
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.2s;
+
+        &.active { background: #3f51b5; color: white; border-color: #3f51b5; }
+        &:hover:not(.active) { border-color: #3f51b5; }
+      }
+    }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+  }
+
+  .empty { text-align: center; color: #888; margin-top: 48px; font-size: 16px; }
+}
